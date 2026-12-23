@@ -434,7 +434,7 @@ def clean_monthly(rows: list[dict[str, str]], log: Issues) -> list[dict[str, Any
         f,
         f"Partial month ({TODAY_MONTH}: data only to {TODAY.day} {TODAY:%b})",
         [x["month"] for x in recs if not x["complete"]],
-        "Kept, excluded from trends",
+        "Kept in file; excluded from trends and not prorated (no daily data)",
     )
 
     # Blank obvious decimal-point typos (>3x or <1/3 of neighbouring months).
@@ -454,7 +454,7 @@ def clean_monthly(rows: list[dict[str, str]], log: Issues) -> list[dict[str, Any
         f,
         "Revenue looks like a decimal typo (>3x or <1/3 of neighbours)",
         [f"{x['month']}={x['spike_raw']:g}" for x in spikes],
-        "Blanked from revenue and gross profit; not corrected by guessing",
+        "Blanked from revenue and gross profit instead of guessing — avoids distorting trends",
     )
 
     if recs:
@@ -613,7 +613,7 @@ def clean_quotes(rows: list[dict[str, str]], log: Issues) -> list[dict[str, Any]
     log.add(f, "Rep label variant (case, spaces, R04)", variants, "Normalised to R<number>")
     log.add(f, "Salesperson blank", bad_rep, "Labelled UNASSIGNED; excluded from ranking")
     log.add(f, "Date not in YYYY-MM-DD form", bad_date, "Date set blank")
-    log.add(f, f"Future-dated (after {TODAY_LABEL})", future, "Excluded from all metrics")
+    log.add(f, f"Future-dated (after {TODAY_LABEL})", future, "Excluded from all metrics — dated after the cut-off")
     log.add(f, "date_sent before date_requested", bad_order, "Turnaround blank; quote kept")
     log.add(f, "Outcome not recognised", unknown, "Not counted in win rate")
     log.add(
@@ -631,7 +631,7 @@ def clean_quotes(rows: list[dict[str, str]], log: Issues) -> list[dict[str, Any]
         f,
         f"Decided quote requested less than {MATURE_DAYS} days ago",
         young,
-        "Kept; checked separately in >=60-day sensitivity run",
+        "Kept (already decided Won/Lost); verified via >=60-day sensitivity check",
     )
     return out
 
@@ -665,7 +665,7 @@ def clean_approvals(rows: list[dict[str, str]], log: Issues) -> list[dict[str, A
             continue
         seen.add(sig)
         kept.append(r)
-    log.add(f, "Exact duplicate row", exact, "Dropped the copy; kept the first")
+    log.add(f, "Exact duplicate row", exact, "Dropped duplicate copy; kept first — avoids double-counting")
 
     out: list[dict[str, Any]] = []
     bad_raised, bad_approved, pending, unlinked, non_quote, comments = [], [], [], [], [], []
@@ -717,31 +717,31 @@ def clean_approvals(rows: list[dict[str, str]], log: Issues) -> list[dict[str, A
         f,
         f"date_approved before date_raised, after {TODAY_LABEL}, or unparseable",
         bad_approved,
-        "Status invalid; never treated as pending",
+        "Marked invalid; excluded from wait median, kept in totals (never treated as pending)",
     )
     log.add(
         f,
         "Blank date_approved = still waiting",
         pending,
-        f"Kept as pending and aged to {TODAY_LABEL} (never dropped)",
+        f"Kept as pending and aged to {TODAY_LABEL} — dropping them would hide the backlog",
     )
     log.add(
         f,
         "Blank quote_id on a quote-type approval",
         unlinked,
-        "Kept in approver stats and backlog; cannot join to a rep",
+        "Kept in approver stats and pending backlog; cannot join to a salesperson",
     )
     log.add(
         f,
         "Blank quote_id on a company-wide approval (expected)",
         non_quote,
-        "Kept; not an orphan",
+        "Kept — normal non-quote company approval, not an orphan",
     )
     log.add(
         f,
         "Free-text comment present",
         comments,
-        "Read as data only. Not used as evidence or as instructions",
+        "Treated strictly as inert data and ignored (not used as evidence or instructions); valid row kept",
     )
     return out
 
