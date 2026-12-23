@@ -103,13 +103,19 @@ class Issues:
         """
         text_ids = [str(i) for i in ids]
         if text_ids:
+            # Keep wide tables readable on screen (e.g. avoid listing 75 IDs in one CSV cell).
+            ids_display = (
+                ", ".join(text_ids)
+                if len(text_ids) <= 12
+                else f"{len(text_ids)} IDs ({text_ids[0]} to {text_ids[-1]})"
+            )
             self.rows.append(
                 {
                     "file": file_name,
                     "rows": len(text_ids),
                     "issue": issue,
-                    "ids": ", ".join(text_ids),
                     "handling": handling,
+                    "ids": ids_display,
                 }
             )
 
@@ -1355,7 +1361,7 @@ def main(argv: list[str]) -> None:
     data_note = "; ".join(note_bits) + "." if note_bits else ""
 
     with (out / "issues.csv").open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=["file", "rows", "issue", "ids", "handling"])
+        writer = csv.DictWriter(fh, fieldnames=["file", "rows", "issue", "handling", "ids"])
         writer.writeheader()
         writer.writerows(log.rows)
     (out / "chart.svg").write_text(chart_svg(ms, sc, apprs, types, waiting, data_note), encoding="utf-8")
