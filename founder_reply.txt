@@ -1,15 +1,16 @@
-I looked at the numbers, and I wouldn’t rush to let R4 go just yet.
+I wouldn’t rush to let R4 go yet — the bigger pattern sits in your approval queue.
 
-The ranking from worst to best is R4 (23%), R5 (34%), R1 (37%), R2 (37%) and R3 (40%). However, everyone handled around 30 quotes, so a few deals can easily change the rankings.
+Ranked worst to best: R4 (23%), R5 (34%), R1 (37%), R2 (37%), R3 (40%). With ~30 quotes each, a few deals swing the order.
 
-Interestingly, R4 won 3 out of 6 quotes that didn't need approval, which is close to the team's 45% win rate. The bigger concern is that 80% of R4's quotes needed approval, compared with 20–28% for the others. We need to understand whether approval delays or discount pricing are affecting the results.
+On quick quotes (no approval), R4 won 3 of 6 (team: 45%, 2d median). On approval quotes, R4 won 4 of 24 (team: 15%, 12d wait). The difference is 80% of R4’s quotes needed approval vs 20–28% for others. Those were also discount requests, so we can’t separate delay from pricing yet.
 
-Looking at the bigger picture, sales grew by 36%, but margins fell by 3.1 percentage points. Gross profit increased by 22%, while staff numbers grew by 32%. On-time delivery also dropped from 92% to 77%.
+Your desk handles 73% of approvals (13d median vs 1–2d for Plant/Finance), with 9 still waiting (5 hires, 2 new products, 2 price exceptions; oldest 80d).
 
-For tomorrow, I'd suggest three things:
+On the business: sales grew 36% (not double). Margin fell 3.1 points, so gross profit grew 22% while staff grew 32%. On-time delivery dropped from 92% to 77%.
 
-1. Clear the 9 pending approvals, starting with the oldest.
-2. Let managers handle routine hiring and small discount approvals instead of sending everything to you.
-3. Find out why 80% of R4's quotes need approval.
+For tomorrow:
+1. Clear the 9 waiting approvals, oldest first.
+2. Let managers handle routine hires and small discounts.
+3. Find out why 80% of R4’s quotes need approval.
 
-I think we should address these issues first and review the results before making any decision about R4.
+Let’s fix these first before deciding on R4.

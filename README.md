@@ -6,6 +6,14 @@ Analysis of a fictional bakery-products company (synthetic data as of **20 Decem
 
 ---
 
+## TL;DR
+
+- **Don't fire R4 on this data.** R4 ranks lowest raw (`23.3%`), but **80%** of R4's quotes went through approval vs **20–28%** for others. Adjusting for approval-route mix, R4 is `23.3%` vs `20.9%` expected (`+2.4 pts`), and the raw rep spread is not statistically distinguishable from chance (`p = 0.701`).
+- **The approval desk concentrates on the Founder:** **73%** of all approvals (`95/131`), **13d median** vs **1–2d** for Finance/Plant heads (same-type work too), plus all **9 waiting approvals** (`5` new hires, `2` new products, `2` unlinked price exceptions; oldest `80d`).
+- **Founder's other claims checked:** Sales rose **+35.5%** (not double; 3-month averages Jul–Sep 2025 vs Sep–Nov 2026), gross margin fell **−3.1 pts**, gross profit rose **+22.2%**, headcount rose **+32.0%**, and on-time dispatch fell **91.7% → 76.7%**.
+
+---
+
 ## Visual Overview
 
 ![Before letting R4 go: full business picture](chart.png)
@@ -14,25 +22,26 @@ Analysis of a fictional bakery-products company (synthetic data as of **20 Decem
 
 ---
 
-## Reply to the Founder (195 words)
+## Reply to the Founder (184 words)
 
-*(Exact text of [founder_reply.txt](founder_reply.txt))*
+*(Exact text of [founder_reply.txt](founder_reply.txt) — written without name, ≤200 words)*
 
-> I looked at the numbers, and I wouldn’t rush to let R4 go just yet.
+> I wouldn’t rush to let R4 go yet — the bigger pattern sits in your approval queue.
 >
-> The ranking from worst to best is R4 (23%), R5 (34%), R1 (37%), R2 (37%) and R3 (40%). However, everyone handled around 30 quotes, so a few deals can easily change the rankings.
+> Ranked worst to best: R4 (23%), R5 (34%), R1 (37%), R2 (37%), R3 (40%). With ~30 quotes each, a few deals swing the order.
 >
-> Interestingly, R4 won 3 out of 6 quotes that didn't need approval, which is close to the team's 45% win rate. The bigger concern is that 80% of R4's quotes needed approval, compared with 20–28% for the others. We need to understand whether approval delays or discount pricing are affecting the results.
+> On quick quotes (no approval), R4 won 3 of 6 (team: 45%, 2d median). On approval quotes, R4 won 4 of 24 (team: 15%, 12d wait). The difference is 80% of R4’s quotes needed approval vs 20–28% for others. Those were also discount requests, so we can’t separate delay from pricing yet.
 >
-> Looking at the bigger picture, sales grew by 36%, but margins fell by 3.1 percentage points. Gross profit increased by 22%, while staff numbers grew by 32%. On-time delivery also dropped from 92% to 77%.
+> Your desk handles 73% of approvals (13d median vs 1–2d for Plant/Finance), with 9 still waiting (5 hires, 2 new products, 2 price exceptions; oldest 80d).
 >
-> For tomorrow, I'd suggest three things:
+> On the business: sales grew 36% (not double). Margin fell 3.1 points, so gross profit grew 22% while staff grew 32%. On-time delivery dropped from 92% to 77%.
 >
-> 1. Clear the 9 pending approvals, starting with the oldest.
-> 2. Let managers handle routine hiring and small discount approvals instead of sending everything to you.
-> 3. Find out why 80% of R4's quotes need approval.
+> For tomorrow:
+> 1. Clear the 9 waiting approvals, oldest first.
+> 2. Let managers handle routine hires and small discounts.
+> 3. Find out why 80% of R4’s quotes need approval.
 >
-> I think we should address these issues first and review the results before making any decision about R4.
+> Let’s fix these first before deciding on R4.
 
 ---
 
@@ -110,12 +119,20 @@ Full audit log: [issues.csv](issues.csv) (raw CSVs were never modified).
 |---|---|
 | [README.md](README.md) | Visual overview, founder reply, findings, and data-issue table |
 | [chart.png](chart.png) / [chart.svg](chart.svg) | Single-page overview chart |
-| [founder_reply.txt](founder_reply.txt) | 195-word plain-English reply to the founder |
+| [founder_reply.txt](founder_reply.txt) | 184-word plain-English reply to the founder |
 | [walkthrough.ipynb](walkthrough.ipynb) | Step-by-step pre-executed notebook (pure Python 3 stdlib) |
 | [analyze.py](analyze.py) | Clean, documented analysis script (zero external dependencies) |
 | [test_analyze.py](test_analyze.py) | Unit tests for schema checks, cleaning rules, stats, and outputs |
 | [issues.csv](issues.csv) | Complete data-quality audit log |
 | [ai_log.md](ai_log.md) | Five lines on AI (model: Gemini) — what helped, mistakes caught, and decisions made |
+
+---
+
+## What I Would Check Next
+
+1. Why **80%** of R4's North quotes require price-exception approval vs **27%** for R1 in the same **North** region (customer/order mix vs discounting habit).
+2. Gross margin loss split by customer, SKU, and price-exception band.
+3. Root operational cause of the on-time dispatch slip (`91.7% → 76.7%`): plant capacity, vendor-payment timing, or the **5** pending new hires.
 
 ---
 
