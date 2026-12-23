@@ -1,16 +1,21 @@
-I wouldn’t rush to let R4 go yet — the bigger pattern sits in your approval queue.
+Please don’t fire R4 yet. The real pattern sits in your approval queue, not just sales.
 
-Ranked worst to best: R4 (23%), R5 (34%), R1 (37%), R2 (37%), R3 (40%). With ~30 quotes each, a few deals swing the order.
+Worst to best: R4 23%, R5 34%, R1 37%, R2 37%, R3 40%. With ~30 quotes each, the gap is too small to judge.
 
-On quick quotes (no approval), R4 won 3 of 6 (team: 45%, 2d median). On approval quotes, R4 won 4 of 24 (team: 15%, 12d wait). The difference is 80% of R4’s quotes needed approval vs 20–28% for others. Those were also discount requests, so we can’t separate delay from pricing yet.
+• Quick quotes (no approval): R4 won 3/6 (team: 45%, 2d).
+• Approval quotes (discount requests): R4 won 4/24 (team: 15%, 12d wait).
+• 80% of R4’s quotes needed approval vs 20–28% for others. Because wait time and discounts overlap, we can’t separate cause yet.
 
-Your desk handles 73% of approvals (13d median vs 1–2d for Plant/Finance), with 9 still waiting (5 hires, 2 new products, 2 price exceptions; oldest 80d).
+Your desk handles 73% of approvals (13d median vs 1–2d for Plant/Finance). 9 are still waiting: 5 hires, 2 new products, 2 price exceptions (oldest 80d).
 
-On the business: sales grew 36% (not double). Margin fell 3.1 points, so gross profit grew 22% while staff grew 32%. On-time delivery dropped from 92% to 77%.
+Business check (full months, 2 typos removed):
+• Sales rose 36% — not double.
+• Margin fell 3.1 pts; gross profit +22%, staff +32%.
+• On-time dispatch fell 92% to 77%.
 
-For tomorrow:
+Tomorrow:
 1. Clear the 9 waiting approvals, oldest first.
-2. Let managers handle routine hires and small discounts.
-3. Find out why 80% of R4’s quotes need approval.
+2. Let managers approve routine hires and small discounts.
+3. Ask why 80% of R4’s quotes need approval.
 
-Let’s fix these first before deciding on R4.
+Fix these first, then review R4.
