@@ -115,8 +115,7 @@ Full audit log: [issues.csv](issues.csv) (raw CSVs were never modified).
 | [analyze.py](analyze.py) | Clean, documented analysis script (zero external dependencies) |
 | [test_analyze.py](test_analyze.py) | Unit tests for schema checks, cleaning rules, stats, and outputs |
 | [issues.csv](issues.csv) | Complete data-quality audit log |
-
-*(The five lines on AI are included directly in the submission email.)*
+| [ai_log.md](ai_log.md) | Five lines on AI (model: Gemini) — what helped, mistakes caught, and decisions made |
 
 ---
 
